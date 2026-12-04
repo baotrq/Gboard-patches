@@ -54,6 +54,47 @@ public class GboardFrostedGlassKeyOpacityTest {
         }
     }
 
+    @Test public void calculatorSuggestionChipsFollowKeyOpacityAndRestore() throws Exception {
+        try (Fixture f = new Fixture()) {
+            android.widget.LinearLayout bar = new android.widget.LinearLayout(f.activity.get());
+            bar.setTag(GboardFrostedGlassRuntime.CALCULATOR_SUGGESTION_TAG);
+            GradientDrawable equationBg = new GradientDrawable();
+            equationBg.setColor(0xff303134);
+            View equation = new View(f.activity.get());
+            equation.setBackground(equationBg);
+            bar.addView(equation);
+            TextView result = new TextView(f.activity.get());
+            result.setText("4");
+            result.setTextColor(Color.WHITE);
+            GradientDrawable resultBg = new GradientDrawable();
+            resultBg.setColor(0xff303134);
+            result.setBackground(resultBg);
+            bar.addView(result);
+            f.root.addView(bar);
+            f.keys(77);
+            f.apply();
+            assertEquals(77, equationBg.getAlpha());
+            assertEquals(77, resultBg.getAlpha());
+            assertEquals(Color.WHITE, result.getCurrentTextColor());
+            f.keys(-1);
+            f.apply();
+            assertEquals(255, equationBg.getAlpha());
+            assertEquals(255, resultBg.getAlpha());
+        }
+    }
+
+    @Test public void untaggedFillsOutsideChipBarsAreLeftAlone() throws Exception {
+        try (Fixture f = new Fixture()) {
+            ColorDrawable plain = new ColorDrawable(Color.RED);
+            View view = new View(f.activity.get());
+            view.setBackground(plain);
+            f.root.addView(view);
+            f.keys(77);
+            f.apply();
+            assertEquals(255, plain.getAlpha());
+        }
+    }
+
     @Test public void followingThemeAndCleanupRestoreTheOriginalKeyAlpha() throws Exception {
         try (Fixture f = new Fixture()) {
             ColorDrawable keyBg = new ColorDrawable(0x80123456);

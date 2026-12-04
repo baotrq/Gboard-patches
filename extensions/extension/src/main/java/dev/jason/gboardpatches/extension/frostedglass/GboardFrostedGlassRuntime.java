@@ -59,6 +59,8 @@ public final class GboardFrostedGlassRuntime {
     private static final int TARGET_SURFACE = 1;
     private static final int TARGET_KEY = 2;
     private static final int TARGET_ACTION_KEY = 4;
+    /** Must match GboardCalculatorSuggestionView.SUGGESTION_TAG (separate extension). */
+    static final String CALCULATOR_SUGGESTION_TAG = "gboard-patches-calculator-suggestion";
     // Gboard paints its own strip in InputView from this SDK; below it the strip is the
     // system-drawn Window navigation color (ewx.ak and rra.f share this gate).
     private static final int STOCK_STRIP_SDK = 36;
@@ -1118,7 +1120,7 @@ public final class GboardFrostedGlassRuntime {
         for (int i = 0; i < state.targets.size(); i++) {
             Target target = state.targets.get(i);
             View view = target.view.get();
-            if (view == null || !target.tag.equals(view.getTag())
+            if (view == null || !target.tag.equals(tagOf(view))
                     || (view != decor && view.getParent() == null)) {
                 // Removed or re-tagged without a layout pass: rediscover once in this pass.
                 if (state.structurePass != state.pass) {
@@ -1187,16 +1189,36 @@ public final class GboardFrostedGlassRuntime {
     }
 
     private static void collectTargets(View view, List<Target> out) {
+        collectTargets(view, out, false);
+    }
+
+    private static void collectTargets(View view, List<Target> out, boolean inChipBar) {
         if (view == null) return;
-        if (view.getTag() instanceof String tag) {
-            int kinds = targetKinds(tag);
-            if (kinds != 0) out.add(new Target(view, tag, kinds));
-        }
+        String tag = tagOf(view);
+        int kinds = tag.isEmpty() ? 0 : targetKinds(tag);
+        // Chip bars (proactive suggestions such as close/undo, and the calculator
+        // suggestion) draw pill fills that carry no keytop tag. Treat every filled
+        // descendant as a key so it follows the key transparency setting.
+        if (inChipBar && view.getBackground() != null) kinds |= TARGET_KEY;
+        if (kinds != 0) out.add(new Target(view, tag, kinds));
+        boolean startsChipBar = !inChipBar && isChipBar(view, tag);
+        boolean childrenInChipBar = inChipBar || startsChipBar;
         if (view instanceof android.view.ViewGroup group) {
             for (int index = 0; index < group.getChildCount(); index++) {
-                collectTargets(group.getChildAt(index), out);
+                collectTargets(group.getChildAt(index), out, childrenInChipBar);
             }
         }
+    }
+
+    private static String tagOf(View view) {
+        return view.getTag() instanceof String tag ? tag : "";
+    }
+
+    static boolean isChipBar(View view, String tag) {
+        if (CALCULATOR_SUGGESTION_TAG.equals(tag)) return true;
+        String name = view.getClass().getName();
+        return name.endsWith(".ProactiveSuggestionsHolderView")
+                || name.endsWith(".ProactiveSuggestionsClippableHolderView");
     }
 
     static int targetKinds(String tag) {
