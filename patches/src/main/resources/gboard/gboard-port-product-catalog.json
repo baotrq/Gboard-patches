@@ -2195,6 +2195,32 @@
       ]
     },
     {
+      "feature_id": "word_suggestions_per_language",
+      "public_patch_name": "Word Suggestions Per Language",
+      "feature_marker": "dev.jason.gboardpatches.feature.word_suggestions_per_language",
+      "target_family_ids": [
+        "wordsuggestions"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/wordsuggestions/GboardWordSuggestionsBytecodePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/wordsuggestions/GboardWordSuggestionsFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "word_suggestions_per_language.dispatch",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 1980,
+          "required_bindings": [],
+          "runtime_calls": [
+            "WORD_SUGGESTIONS_RUNTIME_HIDE_WORD_SUGGESTIONS"
+          ]
+        }
+      ]
+    },
+    {
       "feature_id": "zhuyin_bottom_row_key_sizes",
       "public_patch_name": "Zhuyin Bottom Row Key Sizes",
       "feature_marker": "dev.jason.gboardpatches.feature.zhuyin_bottom_row_weight",

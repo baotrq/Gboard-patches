@@ -1136,6 +1136,11 @@
     <string name="gboard_patches_shift_delete_title">Eliminar hacia adelante con Shift + Retroceso</string>
     <string name="gboard_patches_shift_delete_entry_summary">Mantén pulsado Shift y presiona Retroceso para eliminar el carácter posterior al cursor.</string>
     <string name="gboard_patches_shift_delete_summary">Mantén pulsado Shift y presiona Retroceso para eliminar el carácter posterior al cursor, como la tecla Supr (Delete) de un teclado de computadora. Mantén presionado para repetir; soltar Shift restaura el borrado hacia atrás.</string>
+    <string name="gboard_patches_word_suggestions_title">Sugerencias de palabras por idioma</string>
+    <string name="gboard_patches_word_suggestions_entry_summary">Desactiva las sugerencias de palabras solo en los idiomas elegidos.</string>
+    <string name="gboard_patches_word_suggestions_summary">Oculta las sugerencias de palabras en la barra de sugerencias para los idiomas que elijas y las mantiene en los demás. La autocorrección y la barra de sugerencias no cambian. El ajuste Sugerencias de palabras de Gboard debe estar activado.</string>
+    <string name="gboard_patches_word_suggestions_languages_section">Ocultar sugerencias de palabras en</string>
+    <string name="gboard_patches_word_suggestions_no_languages">No se encontraron idiomas del teclado.</string>
     <string name="gboard_clipboard_no_items">No hay clips en esta lista</string>
     <string name="gboard_clipboard_no_unpinned">No hay clips no fijados en esta lista</string>
     <string name="gboard_clipboard_select_all_toggle">Añadir un botón Seleccionar todo en el modo de edición</string>

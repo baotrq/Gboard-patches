@@ -1133,6 +1133,11 @@
     <string name="gboard_patches_shift_delete_title">Xóa tiến bằng Shift + Backspace</string>
     <string name="gboard_patches_shift_delete_entry_summary">Giữ Shift và nhấn Backspace để xóa ký tự phía sau con trỏ.</string>
     <string name="gboard_patches_shift_delete_summary">Giữ Shift và nhấn Backspace để xóa ký tự phía sau con trỏ, tương tự phím Delete trên bàn phím máy tính. Giữ để xóa liên tục; thả Shift để quay lại xóa lùi.</string>
+    <string name="gboard_patches_word_suggestions_title">Gợi ý từ theo ngôn ngữ</string>
+    <string name="gboard_patches_word_suggestions_entry_summary">Chỉ tắt gợi ý từ cho các ngôn ngữ đã chọn.</string>
+    <string name="gboard_patches_word_suggestions_summary">Ẩn gợi ý từ trên dải gợi ý cho các ngôn ngữ bạn chọn và giữ lại cho các ngôn ngữ khác. Tự động sửa và dải gợi ý không thay đổi. Cài đặt Gợi ý từ của Gboard phải đang bật.</string>
+    <string name="gboard_patches_word_suggestions_languages_section">Ẩn gợi ý từ cho</string>
+    <string name="gboard_patches_word_suggestions_no_languages">Không tìm thấy ngôn ngữ bàn phím nào.</string>
     <string name="gboard_clipboard_no_items">Danh sách này không có đoạn nào</string>
     <string name="gboard_clipboard_no_unpinned">Danh sách này không có đoạn chưa ghim</string>
     <string name="gboard_clipboard_select_all_toggle">Thêm nút Chọn tất cả trong chế độ chỉnh sửa</string>

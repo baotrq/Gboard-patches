@@ -90,6 +90,8 @@ import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbol
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.wordsuggestions.gboardWordSuggestionsBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.wordsuggestions.gboardWordSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
@@ -337,6 +339,23 @@ val gboardShiftDeletePatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardShiftDeleteFeatureMarkerPatch,
         gboardShiftDeleteBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardWordSuggestionsPerLanguagePatch = gboardPublicResourcePatch(
+    featureId = "word_suggestions_per_language",
+    name = "Word Suggestions Per Language",
+    description = "只在選定的語言關閉建議列中的字詞建議，其他語言照常顯示；自動校正不受影響。\n" +
+        "Turn off word suggestions in the suggestion strip for chosen languages only, and keep them for the others. Autocorrect is not affected.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardWordSuggestionsFeatureMarkerPatch,
+        gboardWordSuggestionsBytecodePatch,
     )
 }
 
@@ -972,6 +991,7 @@ object GboardPublishedPatchCatalog {
         gboardSimpleCalculatorPatch,
         gboardSwipeDismissPatch,
         gboardShiftDeletePatch,
+        gboardWordSuggestionsPerLanguagePatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
         gboardEmojiSizePatch,
