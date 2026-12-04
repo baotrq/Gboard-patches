@@ -89,6 +89,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.swipe_dismiss";
     public static final String FEATURE_SHIFT_FORWARD_DELETE =
             "dev.jason.gboardpatches.feature.shift_forward_delete";
+    public static final String FEATURE_WORD_SUGGESTIONS_PER_LANGUAGE =
+            "dev.jason.gboardpatches.feature.word_suggestions_per_language";
     public static final String FEATURE_SECOND_TOOLBAR =
             "dev.jason.gboardpatches.feature.second_toolbar";
     public static final String FEATURE_HIDE_LONG_PRESS_ACCENTS =

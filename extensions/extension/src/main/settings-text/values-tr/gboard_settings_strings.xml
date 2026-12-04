@@ -1136,6 +1136,11 @@
     <string name="gboard_patches_shift_delete_title">Shift + Backspace ile İleri Silme</string>
     <string name="gboard_patches_shift_delete_entry_summary">İmleçten sonraki karakteri silmek için Shift tuşunu basılı tutup Backspace tuşuna basın.</string>
     <string name="gboard_patches_shift_delete_summary">Bilgisayar klavyesindeki Delete tuşu gibi imleçten sonraki karakteri silmek için Shift tuşunu basılı tutup Backspace tuşuna basın. Yinelemek için basılı tutun; Shift tuşunu bıraktığınızda geriye doğru silmeye dönülür.</string>
+    <string name="gboard_patches_word_suggestions_title">Dile göre kelime önerileri</string>
+    <string name="gboard_patches_word_suggestions_entry_summary">Kelime önerilerini yalnızca seçilen dillerde kapatır.</string>
+    <string name="gboard_patches_word_suggestions_summary">Seçtiğiniz dillerde öneri şeridindeki kelime önerilerini gizler, diğer dillerde gösterir. Otomatik düzeltme ve öneri şeridi değişmez. Gboard\'un Kelime önerileri ayarı açık olmalıdır.</string>
+    <string name="gboard_patches_word_suggestions_languages_section">Kelime önerilerini gizle</string>
+    <string name="gboard_patches_word_suggestions_no_languages">Klavye dili bulunamadı.</string>
     <string name="gboard_clipboard_no_items">Bu listede klip yok</string>
     <string name="gboard_clipboard_no_unpinned">Bu listede sabitlenmemiş klip yok</string>
     <string name="gboard_clipboard_select_all_toggle">Düzenleme moduna Tümünü seç düğmesi ekle</string>

@@ -1136,6 +1136,11 @@
     <string name="gboard_patches_shift_delete_title">Shift + 退格键向前删除</string>
     <string name="gboard_patches_shift_delete_entry_summary">按住 Shift 并按退格键即可删除光标后的字符。</string>
     <string name="gboard_patches_shift_delete_summary">按住 Shift 并按退格键即可删除光标后的字符，效果类似电脑键盘上的 Delete 键。长按可连续删除，松开 Shift 后恢复向后删除。</string>
+    <string name="gboard_patches_word_suggestions_title">按语言设置字词建议</string>
+    <string name="gboard_patches_word_suggestions_entry_summary">只针对选定的语言关闭字词建议。</string>
+    <string name="gboard_patches_word_suggestions_summary">在建议栏中隐藏所选语言的字词建议，其他语言照常显示。自动更正与建议栏不受影响。Gboard 自身的“字词建议”设置必须开启。</string>
+    <string name="gboard_patches_word_suggestions_languages_section">隐藏以下语言的字词建议</string>
+    <string name="gboard_patches_word_suggestions_no_languages">找不到键盘语言。</string>
     <string name="gboard_clipboard_no_items">当前列表中没有剪贴内容</string>
     <string name="gboard_clipboard_no_unpinned">当前列表中没有未固定的剪贴内容</string>
     <string name="gboard_clipboard_select_all_toggle">编辑时添加全选按钮</string>

@@ -1136,6 +1136,11 @@
     <string name="gboard_patches_shift_delete_title">Shift + Backspace Forward Delete</string>
     <string name="gboard_patches_shift_delete_entry_summary">Hold Shift and press Backspace to delete the character after the cursor.</string>
     <string name="gboard_patches_shift_delete_summary">Hold Shift and press Backspace to delete the character after the cursor, like the Delete key on a computer keyboard. Hold to repeat; releasing Shift restores backward deletion.</string>
+    <string name="gboard_patches_word_suggestions_title">Word suggestions per language</string>
+    <string name="gboard_patches_word_suggestions_entry_summary">Turn off word suggestions for chosen languages only.</string>
+    <string name="gboard_patches_word_suggestions_summary">Hide word suggestions in the suggestion strip for the languages you choose, and keep them for the others. Autocorrect and the suggestion strip stay as they are. Gboard\'s own Word suggestions setting must be on.</string>
+    <string name="gboard_patches_word_suggestions_languages_section">Hide word suggestions for</string>
+    <string name="gboard_patches_word_suggestions_no_languages">No keyboard languages found.</string>
     <string name="gboard_clipboard_no_items">No clips in this list</string>
     <string name="gboard_clipboard_no_unpinned">No unpinned clips in this list</string>
     <string name="gboard_clipboard_select_all_toggle">Add a Select All button in edit mode</string>
