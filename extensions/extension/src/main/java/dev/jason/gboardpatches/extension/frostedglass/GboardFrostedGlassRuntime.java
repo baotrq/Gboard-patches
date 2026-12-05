@@ -3,6 +3,8 @@ package dev.jason.gboardpatches.extension.frostedglass;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.Rect;
@@ -59,6 +61,9 @@ public final class GboardFrostedGlassRuntime {
     private static final int TARGET_SURFACE = 1;
     private static final int TARGET_KEY = 2;
     private static final int TARGET_ACTION_KEY = 4;
+    private static final int TARGET_TOOLBAR_ICON = 8;
+    // Below this panel alpha a bright app behind the keyboard can wash out toolbar icons.
+    private static final int ICON_BACKING_PANEL_ALPHA = 192;
     /** Must match GboardCalculatorSuggestionView.SUGGESTION_TAG (separate extension). */
     static final String CALCULATOR_SUGGESTION_TAG = "gboard-patches-calculator-suggestion";
     // Gboard paints its own strip in InputView from this SDK; below it the strip is the
@@ -1142,6 +1147,86 @@ public final class GboardFrostedGlassRuntime {
                 applySurfaceOpacity(view, customOpacity, state);
             }
         }
+        syncIconBackings(root, customOpacity, state);
+    }
+
+    /** Toolbar icons have no keycap of their own, so a see-through panel needs one behind them. */
+    private static void syncIconBackings(View root, int customOpacity, State state) {
+        int alpha = customOpacity;
+        if (alpha < 0) {
+            Drawable theme = root == null ? null
+                    : root == state.localBlurView && state.localBlurDrawable != null
+                    ? state.localOriginalBackground : root.getBackground();
+            alpha = effectiveAlpha(navigationTint(root, theme, state));
+        }
+        boolean wanted = alpha >= 0 && alpha < ICON_BACKING_PANEL_ALPHA;
+        var entries = state.iconBackings.entrySet().iterator();
+        while (entries.hasNext()) {
+            Map.Entry<View, GboardFrostedGlassIconBacking> entry = entries.next();
+            if (wanted && entry.getValue().isInstalled()) continue;
+            entry.getValue().remove();
+            entries.remove();
+        }
+        if (!wanted) return;
+        int micShade = micShade(state);
+        for (Target target : state.targets) {
+            if ((target.kinds & TARGET_TOOLBAR_ICON) == 0) continue;
+            if (!(target.view.get() instanceof android.widget.ImageView icon)
+                    || !(icon.getParent() instanceof View host)
+                    || (targetKinds(tagOf(host)) & TARGET_SURFACE) != 0) continue;
+            GboardFrostedGlassIconBacking backing = state.iconBackings.get(icon);
+            if (backing == null) {
+                // One backing per slot.
+                if (host.getBackground() instanceof GboardFrostedGlassIconBacking) continue;
+                backing = GboardFrostedGlassIconBacking.install(host, icon);
+                state.iconBackings.put(icon, backing);
+            }
+            backing.refresh(micShade);
+        }
+    }
+
+    /**
+     * The fill of the mic's own circle, as drawn with its tint and the key transparency, or
+     * transparent when there is none. Sampled again only if the fill or its alpha changes.
+     */
+    private static int micShade(State state) {
+        for (Target target : state.targets) {
+            if (!target.tag.equals(".background-icon.for-mic")
+                    && !target.tag.startsWith(".background-icon.for-mic.")) continue;
+            View view = target.view.get();
+            if (view == null || !view.isShown() || view.getWidth() <= 0
+                    || view.getHeight() <= 0) continue;
+            Drawable background = view.getBackground();
+            Drawable fill = opacityTarget(background);
+            if (fill == null) continue;
+            if (state.micFill.get() != fill || state.micAlpha != fill.getAlpha()) {
+                state.micShade = centerColor(background, view.getWidth(), view.getHeight());
+                state.micFill = new WeakReference<>(fill);
+                state.micAlpha = fill.getAlpha();
+            }
+            return state.micShade;
+        }
+        return Color.TRANSPARENT;
+    }
+
+    private static int centerColor(Drawable drawable, int width, int height) {
+        Bitmap pixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+        try {
+            Canvas canvas = new Canvas(pixel);
+            canvas.translate(-(width / 2), -(height / 2));
+            drawable.setBounds(0, 0, width, height);
+            drawable.draw(canvas);
+            return pixel.getPixel(0, 0);
+        } finally {
+            pixel.recycle();
+        }
+    }
+
+    private static void restoreIconBackings(State state) {
+        for (GboardFrostedGlassIconBacking backing : state.iconBackings.values()) {
+            cleanupStep(backing::remove);
+        }
+        state.iconBackings.clear();
     }
 
     private static void applySurfaceOpacity(View view, int customOpacity, State state) {
@@ -1239,6 +1324,10 @@ public final class GboardFrostedGlassRuntime {
             kinds |= TARGET_ACTION_KEY;
         }
         if (isThemeSurfaceTag(tag)) kinds |= TARGET_SURFACE;
+        if (tag.equals(".icon.for-access-point-icon")
+                || tag.startsWith(".icon.for-access-point-icon.")) {
+            kinds |= TARGET_TOOLBAR_ICON;
+        }
         return kinds;
     }
 
@@ -1323,7 +1412,9 @@ public final class GboardFrostedGlassRuntime {
         // For RippleDrawable (e.g. header access-point pills), fade only the background
         // fill layer so the ripple mask and press highlight remain untouched.
         for (int depth = 0; depth < 16; depth++) {
-            if (drawable instanceof DrawableWrapper wrapper) {
+            if (drawable instanceof GboardFrostedGlassIconBacking backing) {
+                drawable = backing.original();
+            } else if (drawable instanceof DrawableWrapper wrapper) {
                 drawable = wrapper.getDrawable();
             } else if (drawable instanceof android.graphics.drawable.RippleDrawable ripple) {
                 Drawable background = ripple.findDrawableByLayerId(android.R.id.background);
@@ -1368,6 +1459,7 @@ public final class GboardFrostedGlassRuntime {
 
     private static void restoreLocalBackground(State state) {
         restoreKeyOpacity(state);
+        restoreIconBackings(state);
         state.navigation.clear();
         state.navigationJoined = false;
         restoreAlphas(state.originalSurfaceAlphas);
@@ -1799,6 +1891,10 @@ public final class GboardFrostedGlassRuntime {
         View observedDecor;
         final Map<Drawable, SurfaceAlpha> originalSurfaceAlphas = new IdentityHashMap<>();
         final Map<Drawable, SurfaceAlpha> originalKeyAlphas = new IdentityHashMap<>();
+        final Map<View, GboardFrostedGlassIconBacking> iconBackings = new IdentityHashMap<>();
+        WeakReference<Drawable> micFill = new WeakReference<>(null);
+        int micAlpha;
+        int micShade;
         long layoutGeneration;
         boolean decorLayoutObserverInstalled;
         View.OnLayoutChangeListener decorLayoutObserver;
